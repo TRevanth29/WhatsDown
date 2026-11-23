@@ -18,27 +18,27 @@
 
     <main class="page-width room-layout">
       <!-- The script enables this form after it can handle a submission. -->
-      <section aria-labelledby="room-title">
-        <h1 id="room-title">Open a room.</h1>
+      <section>
+        <h1>Open a room.</h1>
         <form id="room-form" class="room-form" novalidate>
           <fieldset id="room-fields" disabled>
             <label for="room-code">Room code</label>
-            <p id="room-hint" class="room-hint">Enter six letters or digits, like <code>K7P-92X</code>.</p>
+            <p class="room-hint">Enter six letters or digits, like <code>K7P-92X</code>.</p>
             <div class="room-form-controls">
               <input id="room-code" type="text" required autocomplete="off"
-                autocapitalize="characters" spellcheck="false" aria-describedby="room-hint room-error">
+                autocapitalize="characters" spellcheck="false">
               <button type="submit">Open room</button>
             </div>
-            <p id="room-error" class="room-error" role="alert"></p>
+            <p id="room-error" class="room-error"></p>
             <p class="room-hint room-script-note">JavaScript is required to check a room code.</p>
           </fieldset>
         </form>
       </section>
 
-      <!-- Announce the selected room and its status after a valid submission. -->
-      <section class="room-summary" aria-labelledby="current-room-title">
-        <h2 id="current-room-title" class="label">Current room</h2>
-        <div role="status">
+      <!-- Display the selected room and its status after a valid submission. -->
+      <section class="room-summary">
+        <h2 class="label">Current room</h2>
+        <div>
           <p id="current-room" class="current-room">No room selected</p>
           <p id="room-status" class="room-status">Enter a code to preview a room.</p>
         </div>

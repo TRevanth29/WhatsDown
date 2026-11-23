@@ -8,15 +8,14 @@
     <title>WhatsDown — A chat app with an exit strategy</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/landing.css">
+    <!-- This optional script enables the practice demo below the hero. -->
+    <script src="js/landing.js" defer></script>
   </head>
   <body>
-    <!-- Let keyboard users jump straight to the main content. -->
-    <a class="skip-link" href="#main">Skip to content</a>
-
     <!-- Keep the header links on this page. The main action lives in the hero. -->
     <header class="page-width site-header">
-      <a class="wordmark" href="#top">WhatsDown<span aria-hidden="true">.</span></a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top">WhatsDown<span>.</span></a>
+      <nav class="site-nav">
         <a href="#how-it-works">How it works</a>
         <a href="#privacy">Privacy</a>
         <a href="#faq">FAQ</a>
@@ -25,7 +24,7 @@
 
     <main id="main">
       <!-- Lead with the pitch and use a real link to open the chat in a new tab. -->
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero">
         <!-- Fill the hero with the illustrated desk. -->
         <img class="hero-desk" src="assets/illustrations/hero-desk.png"
           alt="A pink desk with torn ticket stubs, a paperclip, a pencil, and a coffee ring."
@@ -33,7 +32,7 @@
 
         <div class="page-width hero-layout">
           <div class="hero-copy">
-            <h1 id="hero-title">A chat app with an <span>exit strategy.</span></h1>
+            <h1>A chat app with an <span>exit strategy.</span></h1>
             <p class="hero-summary">One room code. Two people. Nobody has to “circle back” to a chat from last semester.</p>
             <a class="primary-link" href="chat.html" target="_blank" rel="noopener">
               Open chat <span class="link-note">(opens in a new tab)</span>
@@ -41,7 +40,7 @@
           </div>
 
           <!-- The oversized wordmark is decorative. The header already names the site. -->
-          <p class="hero-wordmark" aria-hidden="true">WhatsDown</p>
+          <p class="hero-wordmark">WhatsDown</p>
 
           <!-- Keep the example code selectable by drawing the ticket around HTML text. -->
           <div class="room-ticket">
@@ -56,17 +55,77 @@
       </section>
 
       <!-- Introduce the college project before explaining the room flow. -->
-      <section class="page-width section-band intro" aria-labelledby="intro-title">
-        <h2 id="intro-title">What it is</h2>
-        <p>WhatsDown is a college parody of WhatsApp. Two people share a room code and meet in a browser tab. No accounts, no profile pictures, and no need to decide whether that photo from 2019 still looks like you.</p>
+      <section class="page-width section-band intro">
+        <h2>What it is</h2>
+        <div>
+          <p>WhatsDown is a college parody of WhatsApp. Two people share a room code and meet in a browser tab. No accounts, no profile pictures, and no need to decide whether that photo from 2019 still looks like you.</p>
+          <a class="demo-link" href="#room-demo" hidden>Try the demo</a>
+        </div>
       </section>
 
       <!-- Keep each step's illustration after its instructions in the reading order. -->
-      <section class="page-width section-band process" id="how-it-works" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <ol class="steps" role="list">
+      <section class="page-width section-band process" id="how-it-works">
+        <h2>How it works</h2>
+
+        <!-- Keep the practice controls hidden until the optional script is ready. -->
+        <section id="room-demo" class="room-demo" tabindex="-1" hidden>
+          <p class="label demo-kicker">Practice demo</p>
+          <h3>Try a room code</h3>
+          <p class="demo-intro">Check a code, add a sample message, then see what closing the tab would clear. This practice stays on this page.</p>
+
+          <div class="demo-layout">
+            <div>
+              <!-- Use the same room-code format as the room form on the chat page. -->
+              <form id="demo-code-form" novalidate>
+                <label for="demo-code">Room code</label>
+                <p class="demo-hint">Enter six letters or digits. The hyphen is optional.</p>
+                <input id="demo-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+                <p id="demo-code-error" class="demo-error"></p>
+                <div class="demo-actions">
+                  <button type="submit">Check code</button>
+                  <button id="demo-example" class="demo-secondary" type="button">Use example code</button>
+                </div>
+              </form>
+
+              <!-- After validation, let the visitor add and then clear sample text. -->
+              <div id="demo-room-controls" hidden>
+                <form id="demo-message-form" novalidate>
+                  <label for="demo-message">Sample message</label>
+                  <p class="demo-hint">Up to 160 characters.</p>
+                  <input id="demo-message" type="text" maxlength="160" autocomplete="off" required>
+                  <p id="demo-message-error" class="demo-error"></p>
+                  <button type="submit">Add sample message</button>
+                </form>
+                <button id="demo-close" class="demo-secondary" type="button">Simulate closing the tab</button>
+              </div>
+
+              <!-- Keep a confirmation on screen after clearing the practice room. -->
+              <div id="demo-cleared" hidden>
+                <h4>Preview cleared</h4>
+                <p class="demo-hint">The code and sample messages are gone. Your browser tab is still open.</p>
+                <button id="demo-restart" type="button">Start over</button>
+              </div>
+            </div>
+
+            <!-- Display the room code and sample conversation together. -->
+            <div class="demo-result">
+              <div class="demo-ticket">
+                <p class="label">Room ticket</p>
+                <p id="demo-ticket-code" class="demo-ticket-code">— — —</p>
+                <p id="demo-ticket-status" class="demo-ticket-note">Waiting for a code.</p>
+              </div>
+              <section id="demo-conversation" class="demo-conversation" hidden>
+                <h4 class="label">Practice conversation</h4>
+                <ol id="demo-transcript" tabindex="0"></ol>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- The illustrated steps also work as a reference without JavaScript. -->
+        <ol class="steps">
           <li class="step">
-            <span class="step-number label" aria-hidden="true">01</span>
+            <span class="step-number label">01</span>
             <div class="step-copy">
               <h3>Create a code</h3>
               <p>Open the chat and create a room. You’ll get a short code like <code>K7P-92X</code>.</p>
@@ -75,7 +134,7 @@
               alt="A hand holds a blank paper ticket." width="1448" height="1086" loading="lazy" decoding="async">
           </li>
           <li class="step">
-            <span class="step-number label" aria-hidden="true">02</span>
+            <span class="step-number label">02</span>
             <div class="step-copy">
               <h3>Share it privately</h3>
               <p>Give the code to the person you want to talk to. The group chat can sit this one out.</p>
@@ -84,7 +143,7 @@
               alt="Two people pass a paper ticket from hand to hand." width="1448" height="1086" loading="lazy" decoding="async">
           </li>
           <li class="step">
-            <span class="step-number label" aria-hidden="true">03</span>
+            <span class="step-number label">03</span>
             <div class="step-copy">
               <h3>Open the room and chat</h3>
               <p>Join with the same code in two tabs to try it on one computer. The two-device demo adds a manual connection exchange on the same Wi-Fi.</p>
@@ -96,13 +155,19 @@
       </section>
 
       <!-- Pair the ruled list of missing features with one illustration. -->
-      <section class="page-width section-band exclusions" aria-labelledby="exclusions-title">
-        <h2 id="exclusions-title">What we don’t do</h2>
+      <section class="page-width section-band exclusions">
+        <h2>What we don’t do</h2>
         <div class="exclusions-content">
-          <ul class="ruled-list" role="list">
-            <li><strong>Push notifications.</strong> The bell is in a sock.</li>
-            <li><strong>Read receipts.</strong> You can overthink the silence yourself.</li>
-            <li><strong>Cloud backups.</strong> We left the cloud out of it.</li>
+          <ul class="ruled-list">
+            <li><strong>Push notifications.</strong> The bell is in a sock.
+              <p>Come back to the tab when you’re ready to check the conversation.</p>
+            </li>
+            <li><strong>Read receipts.</strong> You can overthink the silence yourself.
+              <p>The planned chat gives both people room to reply at their own pace.</p>
+            </li>
+            <li><strong>Cloud backups.</strong> We left the cloud out of it.
+              <p>The transcript is meant to clear in your tab when you close it.</p>
+            </li>
           </ul>
           <img class="section-art" src="assets/illustrations/no-notifications.png"
             alt="A bell wrapped in a sock." width="1448" height="1086" loading="lazy" decoding="async">
@@ -110,9 +175,9 @@
       </section>
 
       <!-- State the intended privacy behavior and its limits while chat is in development. -->
-      <section class="privacy-band" id="privacy" aria-labelledby="privacy-title">
+      <section class="privacy-band" id="privacy">
         <div class="page-width privacy-content">
-          <h2 id="privacy-title">Honest privacy</h2>
+          <h2>Honest privacy</h2>
           <p class="privacy-status">Here’s what to expect when chat is ready.</p>
           <!-- Put each privacy illustration below the note it explains. -->
           <div class="privacy-notes">
@@ -125,6 +190,7 @@
             <article>
               <h3>Chat history lives in the tab</h3>
               <p>Closing or reloading will clear your tab’s chat. Your peer can still have their copy or take a screenshot.</p>
+              <a id="privacy-demo-link" class="demo-link" href="#room-demo" hidden>Try the tab-closing simulation</a>
               <img class="section-art" src="assets/illustrations/tab-closes.png"
                 alt="A browser tab turns into paper scraps and blows away." width="1448" height="1086" loading="lazy" decoding="async">
             </article>
@@ -133,8 +199,8 @@
       </section>
 
       <!-- Native details elements open and close with a click or the keyboard. -->
-      <section class="page-width section-band faq" id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">FAQ</h2>
+      <section class="page-width section-band faq" id="faq">
+        <h2>FAQ</h2>
         <div class="faq-answers">
           <details>
             <summary>Do I need an account?</summary>
@@ -143,6 +209,10 @@
           <details>
             <summary>Can I try it by myself?</summary>
             <p>Once chat is ready, open it in two tabs in the same browser profile at the same site address. Create a code in one tab and join with it in the other.</p>
+          </details>
+          <details class="demo-only" hidden>
+            <summary>What happens in the practice demo?</summary>
+            <p>It checks your room code and shows a sample conversation on this page. Any text you add stays in the preview and disappears when you clear it or reload.</p>
           </details>
           <details>
             <summary>How will I chat across two devices?</summary>

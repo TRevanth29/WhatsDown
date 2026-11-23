@@ -87,8 +87,8 @@
   cursor: pointer;
 }
 
-/* Leave the alert empty until the form has an error to report. */
-.room-form input[aria-invalid="true"] {
+/* Highlight the field and show the hint when a code is invalid. */
+.room-form input.input-error {
   border-color: var(--color-accent);
 }
 

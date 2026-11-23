@@ -24,7 +24,7 @@ function formatRoomCode(value) {
 
 // Remove an old error as soon as the visitor starts correcting the code.
 function clearRoomError() {
-  roomCodeInput.removeAttribute("aria-invalid");
+  roomCodeInput.classList.remove("input-error");
   roomError.textContent = "";
 }
 
@@ -37,7 +37,7 @@ function openRoom(event) {
 
   // Explain invalid input and send keyboard focus back to the field.
   if (!code) {
-    roomCodeInput.setAttribute("aria-invalid", "true");
+    roomCodeInput.classList.add("input-error");
     roomError.textContent = "Enter six letters or digits, like K7P-92X.";
     roomCodeInput.focus();
     return;

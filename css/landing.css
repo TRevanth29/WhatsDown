@@ -1,18 +1,3 @@
-/* Keep the skip link out of the way until somebody tabs to it. */
-.skip-link {
-  position: absolute;
-  z-index: 2;
-  top: var(--space-gap);
-  left: var(--page-gutter);
-  padding: var(--space-base) var(--space-gap);
-  background: var(--color-background);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
 /* Put the name and section links on a slim, ruled header. */
 .site-header, .site-nav {
   display: flex;
@@ -222,6 +207,184 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr);
 }
 
+/* Put the practice station before the numbered walkthrough. */
+.demo-link {
+  margin-top: var(--space-gap);
+  font-weight: 700;
+}
+
+.demo-link:not([hidden]) {
+  display: inline-block;
+}
+
+.room-demo {
+  grid-column: 1 / -1;
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--space-base) var(--space-base) 0 var(--color-primary);
+}
+
+.room-demo:not([hidden]) + .steps {
+  grid-column: 1 / -1;
+}
+
+/* Treat the controls and their result as two sides of the same paper panel. */
+.demo-kicker {
+  color: var(--color-accent);
+}
+
+.room-demo h3 {
+  margin-top: var(--space-base);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: var(--display-line);
+  font-weight: var(--display-weight);
+}
+
+.demo-intro {
+  max-width: 53ch;
+  margin-top: var(--space-base);
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+  margin-top: var(--panel-padding);
+  padding-top: var(--panel-padding);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Give the fields clear labels, readable errors, and comfortable button targets. */
+.room-demo label {
+  display: block;
+  font-weight: 700;
+}
+
+.room-demo input, .room-demo button {
+  min-height: 2.75rem;
+  padding: var(--space-base) var(--space-gap);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  font: inherit;
+}
+
+.room-demo input {
+  width: 100%;
+  margin-top: var(--space-base);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.room-demo input.input-error {
+  outline: 2px solid var(--color-accent);
+}
+
+.room-demo input.input-error:focus-visible {
+  outline-offset: 4px;
+}
+
+.room-demo button {
+  margin-top: var(--space-gap);
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.room-demo .demo-secondary {
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+.room-demo button:hover {
+  text-decoration: underline;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-base);
+}
+
+.demo-hint, .demo-error {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.demo-error:not(:empty) {
+  margin-top: var(--space-base);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* A dashed rule marks the tear-off edge on the validated room ticket. */
+.demo-ticket {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-background);
+}
+
+.demo-ticket-code {
+  margin-block: var(--space-base);
+  font: 700 clamp(1.75rem, 4vw, 3.5rem) / 1.15 var(--font-mono);
+}
+
+.demo-ticket-note {
+  padding-top: var(--space-base);
+  border-top: 1px dashed currentColor;
+  font-size: 0.875rem;
+}
+
+/* Let the conversation scroll and wrap long text inside the preview. */
+.demo-conversation {
+  margin-top: var(--space-gap);
+}
+
+.room-demo h4 {
+  margin: 0 0 var(--space-base);
+}
+
+#demo-transcript {
+  max-height: 15rem;
+  margin: 0;
+  padding: 0 var(--space-gap);
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  list-style: none;
+}
+
+#demo-transcript li {
+  padding-block: var(--space-base);
+  overflow-wrap: anywhere;
+}
+
+#demo-transcript li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+/* Briefly lift the conversation into view when the visitor checks a code. */
+@media (prefers-reduced-motion: no-preference) {
+  .demo-conversation:not([hidden]) {
+    animation: show-practice-conversation 220ms ease-out;
+  }
+
+  @keyframes show-practice-conversation {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-base));
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
 /* Keep each image in its original proportions and frame its paper edge. */
 .section-art {
   display: block;
@@ -300,6 +463,12 @@
 
 .ruled-list li:last-child {
   border-bottom: 1px solid var(--color-border);
+}
+
+/* Let the reason sit one line below each punchline. */
+.ruled-list li p {
+  margin-top: var(--space-base);
+  color: var(--color-muted);
 }
 
 /* Set privacy apart with a full-width maroon background and pale text. */
@@ -393,6 +562,11 @@
 
   .intro, .process, .exclusions, .faq {
     grid-template-columns: 1fr;
+  }
+
+  /* Show the practice controls before the ticket and transcript on phones. */
+  .demo-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Keep the illustration under its instructions on a narrow screen. */
