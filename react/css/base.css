@@ -1,0 +1,70 @@
+/* Load the project's two local fonts. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../assets/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Keep the design values used by the React pages in one place. */
+:root {
+  --color-primary: #74313a;
+  --color-accent: #7e2430;
+  --color-background: #eed3cf;
+  --color-text: #111827;
+  --color-muted: #4b5563;
+  --color-border: #24242a;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-label: 600 0.75rem / 1.2 var(--font-mono);
+  --display-size: 4rem;
+  --display-weight: 500;
+  --display-line: 1.04;
+  --space-small: 0.5rem;
+  --space: 1rem;
+  --space-panel: 1.5rem;
+  --space-section: 5rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+}
+
+/* Set the shared page colors and let widths include padding and borders. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 1rem / 1.6 var(--font-sans);
+}
+
+/* Keep links readable and show where keyboard focus is. */
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Use the code font for inline examples, too. */
+code {
+  font-family: var(--font-mono);
+}
+
+/* Leave a margin on phones and cap the width on large screens. */
+.page-width {
+  width: min(75rem, 100% - 2rem);
+  margin-inline: auto;
+}

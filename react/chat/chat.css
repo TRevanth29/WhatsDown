@@ -1,0 +1,98 @@
+/* Keep the site name and back link on opposite sides when they fit. */
+.chat-header {
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--space);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Place the form and summary side by side on larger screens. */
+.chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, var(--space-section));
+  padding-block: clamp(2.5rem, 7vw, var(--space-section));
+}
+
+.chat-layout h1 {
+  margin: 0 0 var(--space-panel);
+  font-size: clamp(2.5rem, 6vw, var(--display-size));
+  font-weight: var(--display-weight);
+  line-height: var(--display-line);
+}
+
+/* Group the form label, example, and controls. */
+.room-form label {
+  font-weight: 700;
+}
+
+#room-hint {
+  margin: 0 0 var(--space-small);
+  color: var(--color-muted);
+}
+
+.room-controls input, .room-controls button {
+  min-height: 3rem;
+  padding: var(--space-small) var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font: inherit;
+}
+
+.room-controls input {
+  min-width: 0;
+  flex: 1 1 12rem;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+.room-controls button {
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Match the field border to the error when validation fails. */
+.room-controls input[aria-invalid="true"] {
+  border-color: var(--color-accent);
+}
+
+#room-error {
+  margin: var(--space-small) 0 0;
+  color: var(--color-accent);
+}
+
+/* Set the room summary apart and make the code easy to read. */
+.room-summary {
+  padding: var(--space-panel);
+  border-radius: var(--radius-panel);
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+.room-summary h2 {
+  margin: 0;
+  font: var(--font-label);
+  text-transform: uppercase;
+}
+
+.current-room {
+  margin-block: var(--space);
+  font: 600 clamp(1.25rem, 3vw, 2rem) / 1.3 var(--font-mono);
+}
+
+.room-status {
+  margin: 0;
+  padding-top: var(--space);
+  border-top: 1px dashed currentColor;
+}
+
+/* Stack the summary below the form on phones. */
+@media (max-width: 48rem) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+}
