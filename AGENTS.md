@@ -8,9 +8,8 @@ No login, no accounts. One room code starts a chat. Messages are encrypted
 in the browser and never stored.
 
 ## Hard rules
-- Stack: plain HTML, CSS and JavaScript only. No frameworks, no npm packages,
-  no build tools, no CDNs. Only exception: PeerJS in the final connection stage,
-  and only after I approve. (I will learn React later; not now.)
+- Use React and Vite with a few Bootstrap utilities. Keep dependencies local
+  and use no CDNs. Add PeerJS in the final connection stage only after I approve.
 - I must explain every line to a jury. Prefer simple and readable over clever.
 - Comment every block in plain English for a beginner. In JS, use numbered
   section headers like // ===== 3. ENCRYPTION =====
@@ -21,7 +20,7 @@ in the browser and never stored.
 
 ## Design
 - Read DESIGN.md before touching any UI. Turn its tokens into CSS custom
-  properties in css/base.css. No hardcoded colours or fonts elsewhere.
+  properties in react/css/base.css. No hardcoded colours or fonts elsewhere.
 - It must NOT look AI-generated. Forbidden: glassmorphism, backdrop-filter,
   blur panels, liquid glass, purple/blue gradient blobs, glowing orbs, emoji
   used as icons, identical three-card feature grids, everything centered,

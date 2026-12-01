@@ -16,7 +16,7 @@
 }
 
 .chat-layout h1 {
-  margin: 0 0 var(--space-panel);
+  margin-bottom: var(--space-panel);
   font-size: clamp(2.5rem, 6vw, var(--display-size));
   font-weight: var(--display-weight);
   line-height: var(--display-line);
@@ -28,41 +28,15 @@
 }
 
 #room-hint {
-  margin: 0 0 var(--space-small);
+  margin-bottom: var(--space-small);
   color: var(--color-muted);
 }
 
-.room-controls input, .room-controls button {
-  min-height: 3rem;
-  padding: var(--space-small) var(--space);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  font: inherit;
-}
-
-.room-controls input {
+/* Let the code input grow into the space beside the button. */
+.room-controls .room-field {
   min-width: 0;
   flex: 1 1 12rem;
-  background: var(--color-background);
-  color: var(--color-text);
   font-family: var(--font-mono);
-}
-
-.room-controls button {
-  background: var(--color-primary);
-  color: var(--color-background);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* Match the field border to the error when validation fails. */
-.room-controls input[aria-invalid="true"] {
-  border-color: var(--color-accent);
-}
-
-#room-error {
-  margin: var(--space-small) 0 0;
-  color: var(--color-accent);
 }
 
 /* Set the room summary apart and make the code easy to read. */
@@ -74,7 +48,6 @@
 }
 
 .room-summary h2 {
-  margin: 0;
   font: var(--font-label);
   text-transform: uppercase;
 }
@@ -85,7 +58,6 @@
 }
 
 .room-status {
-  margin: 0;
   padding-top: var(--space);
   border-top: 1px dashed currentColor;
 }

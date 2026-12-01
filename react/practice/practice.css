@@ -1,0 +1,100 @@
+/* Frame the practice controls and ticket in one panel. */
+.practice-room {
+  margin-top: var(--space-panel);
+  padding: var(--space-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--space-small) var(--space-small) var(--color-primary);
+}
+
+.practice-room > h3 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: var(--display-weight);
+}
+
+.practice-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-panel);
+  margin-top: var(--space-panel);
+}
+
+/* Set readable field help and let buttons wrap when space is tight. */
+.practice-room label {
+  font-weight: 700;
+}
+
+.practice-hint {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.practice-room .room-field {
+  width: 100%;
+  margin-block: var(--space-small);
+}
+
+.secondary-action {
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+#demo-close, .practice-layout h4 + p {
+  margin-block: var(--space-small);
+}
+
+/* Keep the accepted code visible above the scrollable transcript. */
+.practice-ticket {
+  padding: var(--space);
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+.practice-ticket .ticket-code {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+}
+
+.practice-conversation {
+  margin-top: var(--space);
+}
+
+.transcript {
+  max-height: 15rem;
+  margin: var(--space-small) 0 0;
+  padding: 0 var(--space);
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  list-style: none;
+}
+
+.transcript li {
+  padding-block: var(--space-small);
+  overflow-wrap: anywhere;
+}
+
+.transcript li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+/* A short reveal draws attention to the newly opened conversation. */
+@media (prefers-reduced-motion: no-preference) {
+  .practice-conversation {
+    animation: reveal-conversation 220ms ease-out;
+  }
+
+  @keyframes reveal-conversation {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-small));
+    }
+  }
+}
+
+/* Put the controls above the ticket on phones. */
+@media (max-width: 48rem) {
+  .practice-layout {
+    grid-template-columns: 1fr;
+  }
+}

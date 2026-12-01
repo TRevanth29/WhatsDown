@@ -38,10 +38,10 @@ export default function ChatPage() {
 
   return (
     <div className="page-width">
-      {/* Vite can serve the original landing page during development. */}
+      {/* Let visitors return to the landing page from this tab. */}
       <header className="chat-header d-flex flex-wrap gap-2">
         <strong>WhatsDown.</strong>
-        {import.meta.env.DEV && <a href="../index.html">Back to the landing page</a>}
+        <a href="./index.html">Back to the landing page</a>
       </header>
 
       <main className="chat-layout">
@@ -53,6 +53,7 @@ export default function ChatPage() {
             <p id="room-hint">Enter six letters or digits, like <code>K7P-92X</code>.</p>
             <div className="room-controls d-flex flex-wrap gap-2">
               <input
+                className="room-field"
                 id="room-code"
                 ref={codeInput}
                 value={enteredCode}
@@ -64,9 +65,9 @@ export default function ChatPage() {
                 aria-invalid={Boolean(error)}
                 required
               />
-              <button type="submit">Open room</button>
+              <button className="action" type="submit">Open room</button>
             </div>
-            {error && <p id="room-error" role="alert">{error}</p>}
+            {error && <p className="form-error" id="room-error" role="alert">{error}</p>}
           </form>
         </section>
 

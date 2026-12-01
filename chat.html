@@ -1,48 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Load the shared styles and run the chat script after the page is ready. -->
+    <!-- Set the browser title and let the layout fit phone screens. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chat — WhatsDown</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/chat.css">
-    <script src="js/chat.js" defer></script>
   </head>
   <body>
-    <!-- Give visitors a route back to the landing page. -->
-    <header class="page-width room-header">
-      <p class="label">WhatsDown</p>
-      <a href="index.html">Go to the landing page</a>
-    </header>
-
-    <main class="page-width room-layout">
-      <!-- The script enables this form after it can handle a submission. -->
-      <section>
-        <h1>Open a room.</h1>
-        <form id="room-form" class="room-form" novalidate>
-          <fieldset id="room-fields" disabled>
-            <label for="room-code">Room code</label>
-            <p class="room-hint">Enter six letters or digits, like <code>K7P-92X</code>.</p>
-            <div class="room-form-controls">
-              <input id="room-code" type="text" required autocomplete="off"
-                autocapitalize="characters" spellcheck="false">
-              <button type="submit">Open room</button>
-            </div>
-            <p id="room-error" class="room-error"></p>
-            <p class="room-hint room-script-note">JavaScript is required to check a room code.</p>
-          </fieldset>
-        </form>
-      </section>
-
-      <!-- Display the selected room and its status after a valid submission. -->
-      <section class="room-summary">
-        <h2 class="label">Current room</h2>
-        <div>
-          <p id="current-room" class="current-room">No room selected</p>
-          <p id="room-status" class="room-status">Enter a code to preview a room.</p>
-        </div>
-      </section>
-    </main>
+    <!-- React draws the chat page here. -->
+    <div id="root"></div>
+    <noscript>Enable JavaScript to use the WhatsDown room preview.</noscript>
+    <script type="module" src="./react/chat/main.jsx"></script>
   </body>
 </html>

@@ -47,6 +47,11 @@ body {
   font: 1rem / 1.6 var(--font-sans);
 }
 
+/* Start headings and paragraphs at zero so each section sets its own spacing. */
+:where(h1, h2, h3, h4, p) {
+  margin: 0;
+}
+
 /* Keep links readable and show where keyboard focus is. */
 a {
   color: inherit;
@@ -54,7 +59,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--focus-color, var(--color-accent));
   outline-offset: 4px;
 }
 
@@ -67,4 +72,41 @@ code {
 .page-width {
   width: min(75rem, 100% - 2rem);
   margin-inline: auto;
+}
+
+/* Give actions and input fields the same size and border on both pages. */
+.action, .room-field {
+  min-height: 3rem;
+  padding: var(--space-small) var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font: inherit;
+}
+
+.action {
+  display: inline-block;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action:hover {
+  text-decoration: underline;
+}
+
+.room-field {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/* Match the field border to the error when validation fails. */
+.room-field[aria-invalid="true"] {
+  border-color: var(--color-accent);
+}
+
+.form-error {
+  margin-top: var(--space-small);
+  color: var(--color-accent);
 }

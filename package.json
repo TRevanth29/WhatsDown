@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --open /react/chat.html",
+    "dev": "vite --open",
     "build": "vite build",
-    "preview": "vite preview --open /react/chat.html"
+    "preview": "vite preview --open"
   },
   "dependencies": {
     "bootstrap": "5.3.8",

@@ -1,14 +1,14 @@
 import { defineConfig } from "vite";
 
-// ===== 1. BUILD THE REACT CHAT PREVIEW =====
+// ===== 1. BUILD THE TWO REACT PAGES =====
 
-// Point Vite at the new page while the original pages stay in place.
+// Give each page its own address and keep built links relative to it.
 export default defineConfig({
   base: "./",
   appType: "mpa",
   build: {
     rolldownOptions: {
-      input: "react/chat.html",
+      input: ["index.html", "chat.html"],
     },
   },
 });
