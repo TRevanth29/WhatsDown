@@ -28,7 +28,7 @@ export default function LandingPage() {
         <section className="page-width section-band split-section">
           <h2>What it is</h2>
           <div className="intro">
-            <p>WhatsDown is a college parody of WhatsApp. Two people share a room code and meet in a browser tab. No accounts, no profile pictures, and no need to decide whether that photo from 2019 still looks like you.</p>
+            <p>WhatsDown is a college parody of WhatsApp. Open two tabs in the same browser and join both with one room code. No accounts, no profile pictures, and no need to decide whether that photo from 2019 still looks like you.</p>
             <a className="demo-link" href="#room-demo">Try the demo</a>
           </div>
         </section>

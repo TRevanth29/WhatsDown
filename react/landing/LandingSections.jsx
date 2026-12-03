@@ -24,21 +24,21 @@ export function RoomSteps({ children }) {
         <li>
           <div>
             <h3>Create a code</h3>
-            <p>Open the chat and create a room. You’ll get a short code like <code>K7P-92X</code>.</p>
+            <p>Open the chat and select Create room. You’ll get a short code like <code>K7P-92X</code>.</p>
           </div>
           <Illustration src={createCode} alt="A hand holds a blank paper ticket." />
         </li>
         <li>
           <div>
-            <h3>Share it privately</h3>
-            <p>Give the code to the person you want to talk to. The group chat can sit this one out.</p>
+            <h3>Join from another tab</h3>
+            <p>Open chat again in the same browser and enter your code. The group chat can sit this one out.</p>
           </div>
           <Illustration src={shareCode} alt="Two people pass a paper ticket from hand to hand." />
         </li>
         <li>
           <div>
-            <h3>Open the room and chat</h3>
-            <p>Join with the same code in two tabs to try it on one computer. The two-device demo adds a manual connection exchange on the same Wi-Fi.</p>
+            <h3>Send a message</h3>
+            <p>When both tabs say they’re connected, send a message in one and read it in the other.</p>
           </div>
           <Illustration src={stepChat} alt="Two people talk through tin cans connected by a string across a wall." />
         </li>
@@ -60,10 +60,10 @@ export function Exclusions() {
             <p>Come back to the tab when you’re ready to check the conversation.</p>
           </li>
           <li><strong>Read receipts.</strong> You can overthink the silence yourself.
-            <p>The planned chat gives both people room to reply at their own pace.</p>
+            <p>Reply at your own pace. The chat can handle a little silence.</p>
           </li>
           <li><strong>Cloud backups.</strong> We left the cloud out of it.
-            <p>The transcript is meant to clear in your tab when you close it.</p>
+            <p>Closing your tab clears its copy of the transcript.</p>
           </li>
         </ul>
         <Illustration src={noNotifications} alt="A bell wrapped in a sock." />
@@ -72,17 +72,16 @@ export function Exclusions() {
   );
 }
 
-// Describe the planned protection and link to the matching demo step.
+// Describe the chat's privacy and link to the matching demo step.
 export function Privacy({ practiceStep }) {
   return (
     <section className="privacy-band" id="privacy">
       <div className="page-width section-band">
         <h2>Honest privacy</h2>
-        <p>Here’s what to expect when chat is ready.</p>
         <div className="privacy-notes">
           <article>
             <h3>Browser encryption</h3>
-            <p>Your browser will encrypt messages. The short room code can be guessed, so keep sensitive conversations elsewhere.</p>
+            <p>Your browser encrypts each message before it leaves the sender’s tab. The short room code can be guessed, so keep sensitive conversations elsewhere.</p>
             <Illustration src={encryption} alt="An envelope sits inside a locked box." />
           </article>
           <article>
@@ -113,15 +112,11 @@ export function Faq() {
         </details>
         <details>
           <summary>Can I try it by myself?</summary>
-          <p>Once chat is ready, open it in two tabs in the same browser profile at the same site address. Create a code in one tab and join with it in the other.</p>
+          <p>Yes. Open two tabs in the same browser profile at the same site address. Create a code in one tab and join with it in the other.</p>
         </details>
         <details>
           <summary>What happens in the practice demo?</summary>
           <p>It checks your room code and shows a sample conversation on this page. Any text you add stays in the preview and disappears when you clear it or reload.</p>
-        </details>
-        <details>
-          <summary>How will I chat across two devices?</summary>
-          <p>Use the same Wi-Fi and enter the same room code on both devices. Copy the host’s connection offer to the guest, then copy the guest’s answer back. Some Wi-Fi networks block direct connections between devices.</p>
         </details>
         <details>
           <summary>Can I recover a closed chat?</summary>

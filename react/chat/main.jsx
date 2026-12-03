@@ -9,3 +9,4 @@ import ChatPage from "./ChatPage.jsx";
 
 // Draw the React page inside the empty element in chat.html.
 createRoot(document.getElementById("root")).render(<ChatPage />);
+ 

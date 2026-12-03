@@ -8,9 +8,11 @@ No login, no accounts. One room code starts a chat. Messages are encrypted
 in the browser and never stored.
 
 ## Hard rules
-- Use React and Vite with a few Bootstrap utilities. Keep dependencies local
-  and use no CDNs. Add PeerJS in the final connection stage only after I approve.
+- Stack: React and Vite with local Bootstrap utilities. Keep dependencies local
+  and use no CDNs.
 - I must explain every line to a jury. Prefer simple and readable over clever.
+- Use the browser APIs directly for the jury demo. Skip browser support checks
+  and compatibility fallbacks.
 - Comment every block in plain English for a beginner. In JS, use numbered
   section headers like // ===== 3. ENCRYPTION =====
 - Work in small stages. After each stage: stop, list the files changed,
@@ -40,5 +42,6 @@ in the browser and never stored.
 ## Chat page behaviour
 - Room code: random, generated with crypto.getRandomValues, shown as K7P-92X.
 - Key: derived from the room code with PBKDF2 -> AES-GCM (Web Crypto API).
-- Transport, in order: BroadcastChannel (two tabs) -> WebRTC (two devices).
+- Transport: BroadcastChannel for the jury demo in two tabs at the same site
+  address in one browser profile. Two-device chat is out of scope.
 - Messages exist only in memory. Closing the tab erases everything.

@@ -15,7 +15,7 @@
   padding-block: clamp(2.5rem, 7vw, var(--space-section));
 }
 
-.chat-layout h1 {
+.chat-layout > section:not(.room-summary) h1 {
   margin-bottom: var(--space-panel);
   font-size: clamp(2.5rem, 6vw, var(--display-size));
   font-weight: var(--display-weight);
@@ -47,7 +47,7 @@
   color: var(--color-background);
 }
 
-.room-summary h2 {
+.room-summary h1, .room-summary h2 {
   font: var(--font-label);
   text-transform: uppercase;
 }
@@ -58,13 +58,72 @@
 }
 
 .room-status {
+  margin-top: var(--space);
   padding-top: var(--space);
   border-top: 1px dashed currentColor;
 }
 
-/* Stack the summary below the form on phones. */
+/* Make the ticket actions easy to see against the dark panel. */
+.create-room-note {
+  margin-top: var(--space);
+}
+
+.ticket-action {
+  --focus-color: var(--color-background);
+  margin-top: var(--space);
+  border-color: var(--color-background);
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+/* Give the conversation more room than the ticket on larger screens. */
+.chat-layout.room-open {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.room-conversation h2 {
+  margin-bottom: var(--space-small);
+}
+
+/* Keep long transcripts and long individual words inside the chat area. */
+.room-transcript {
+  max-height: 19rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.room-transcript p {
+  padding-block: var(--space-small);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.empty-transcript {
+  color: var(--color-muted);
+}
+
+/* Give the message field the remaining space beside Send. */
+.room-conversation .room-form {
+  margin-top: var(--space-panel);
+}
+
+.message-controls {
+  margin-top: var(--space-small);
+}
+
+.message-controls .room-field {
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.message-controls button:disabled {
+  opacity: 0.6;
+  cursor: default;
+  text-decoration: none;
+}
+
+/* Stack the panels in reading order on phones. */
 @media (max-width: 48rem) {
-  .chat-layout {
+  .chat-layout, .chat-layout.room-open {
     grid-template-columns: 1fr;
   }
 }
